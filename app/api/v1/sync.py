@@ -58,7 +58,7 @@ def sync_push(
 
     if len(body.events) > settings.sync_max_batch_size:
         raise HTTPException(
-            status_code=status.HTTP_422_UNPROCESSABLE_ENTITY,
+            status_code=status.HTTP_422_UNPROCESSABLE_CONTENT,
             detail=f"Batch size exceeds maximum of {settings.sync_max_batch_size}",
         )
 
