@@ -1,0 +1,7 @@
+{
+  "id": "sample-valley",
+  "name": "Triund Sample Valley (Dharamshala)",
+  "version": "1.0.0",
+  "bbox": [76.28, 32.22, 76.38, 32.28],
+  "tile_pack_note": "Replace with a region.pmtiles or region.mbtiles file for full offline raster/vector basemap tiles."
+}

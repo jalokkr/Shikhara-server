@@ -1,0 +1,22 @@
+{
+  "type": "FeatureCollection",
+  "features": [
+    {
+      "type": "Feature",
+      "properties": {
+        "name": "Triund Sample Trail",
+        "region_id": "sample-valley"
+      },
+      "geometry": {
+        "type": "LineString",
+        "coordinates": [
+          [76.3213, 32.2432],
+          [76.3295, 32.2468],
+          [76.3368, 32.2491],
+          [76.3422, 32.2519],
+          [76.3489, 32.2564]
+        ]
+      }
+    }
+  ]
+}
