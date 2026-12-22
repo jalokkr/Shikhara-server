@@ -27,7 +27,9 @@ services:
       db:
         condition: service_healthy
     volumes:
-      - ./static:/app/static:ro
+      - ./static/packs:/app/static/packs:ro
+      - media_data:/app/static/media
 
 volumes:
   pgdata:
+  media_data:

@@ -24,7 +24,7 @@ from app.core.config import Settings, get_settings
 from app.db.base import Base
 from app.db.session import get_db
 from app.main import create_app
-from app.models import Event, Trip, TripPosition, User  # noqa: F401
+from app.models import Event, Group, GroupMember, Trip, TripPosition, User  # noqa: F401
 from app.services.notifier import ConsoleNotifier
 
 
@@ -59,6 +59,8 @@ def test_settings(tmp_path: Path) -> Settings:
         rate_limit_push_per_minute=30,
         overdue_check_interval_seconds=60,
         static_packs_dir=str(packs),
+        static_media_dir=str(tmp_path / "media"),
+        max_photo_bytes=1024,
     )
 
 

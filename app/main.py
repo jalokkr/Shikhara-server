@@ -62,6 +62,10 @@ def create_app(
     packs_dir.mkdir(parents=True, exist_ok=True)
     app.mount("/static/packs", StaticFiles(directory=str(packs_dir)), name="static_packs")
 
+    media_dir = Path(cfg.static_media_dir)
+    media_dir.mkdir(parents=True, exist_ok=True)
+    app.mount("/static/media", StaticFiles(directory=str(media_dir)), name="static_media")
+
     return app
 
 

@@ -27,6 +27,8 @@ class Settings(BaseSettings):
 
     overdue_check_interval_seconds: int = 60
     static_packs_dir: str = "static/packs"
+    static_media_dir: str = "static/media"
+    max_photo_bytes: int = 5 * 1024 * 1024  # 5 MB
 
 
 @lru_cache
