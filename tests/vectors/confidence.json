@@ -1,0 +1,307 @@
+{
+  "description": "Shared confidence formula test vectors used by both Shikhara-server (pytest) and Shikhara-apk (Jest).",
+  "tolerance": 1e-6,
+  "vectors": [
+    {
+      "name": "fresh_river_report_no_corroboration",
+      "now": "2026-12-22T12:00:00Z",
+      "report": {
+        "id": "r1",
+        "type": "REPORT",
+        "category": "RIVER_LEVEL",
+        "author_id": "u1",
+        "observed_at": "2026-12-22T12:00:00Z",
+        "lat": 32.2432,
+        "lon": 76.3213,
+        "ref_id": null
+      },
+      "candidates": [],
+      "expected": {
+        "support": 1.0,
+        "deny": 0.0,
+        "confidence": 1.0,
+        "bucket": "High",
+        "confirm_count": 0,
+        "deny_count": 0,
+        "newest_age_hours": 0.0
+      }
+    },
+    {
+      "name": "river_report_at_one_half_life_4h",
+      "now": "2026-12-22T12:00:00Z",
+      "report": {
+        "id": "r2",
+        "type": "REPORT",
+        "category": "RIVER_LEVEL",
+        "author_id": "u1",
+        "observed_at": "2026-12-22T08:00:00Z",
+        "lat": 32.2432,
+        "lon": 76.3213,
+        "ref_id": null
+      },
+      "candidates": [],
+      "expected": {
+        "support": 0.5,
+        "deny": 0.0,
+        "confidence": 0.5,
+        "bucket": "Medium",
+        "confirm_count": 0,
+        "deny_count": 0,
+        "newest_age_hours": 4.0
+      }
+    },
+    {
+      "name": "river_report_at_two_half_lives_8h_is_low",
+      "now": "2026-12-22T12:00:00Z",
+      "report": {
+        "id": "r3",
+        "type": "REPORT",
+        "category": "RIVER_LEVEL",
+        "author_id": "u1",
+        "observed_at": "2026-12-22T04:00:00Z",
+        "lat": 32.2432,
+        "lon": 76.3213,
+        "ref_id": null
+      },
+      "candidates": [],
+      "expected": {
+        "support": 0.25,
+        "deny": 0.0,
+        "confidence": 0.25,
+        "bucket": "Low",
+        "confirm_count": 0,
+        "deny_count": 0,
+        "newest_age_hours": 8.0
+      }
+    },
+    {
+      "name": "two_half_lives_with_one_half_life_confirm_reaches_medium",
+      "now": "2026-12-22T12:00:00Z",
+      "report": {
+        "id": "r4",
+        "type": "REPORT",
+        "category": "RIVER_LEVEL",
+        "author_id": "u1",
+        "observed_at": "2026-12-22T04:00:00Z",
+        "lat": 32.2432,
+        "lon": 76.3213,
+        "ref_id": null
+      },
+      "candidates": [
+        {
+          "id": "c1",
+          "type": "CONFIRM",
+          "category": "RIVER_LEVEL",
+          "author_id": "u2",
+          "observed_at": "2026-12-22T08:00:00Z",
+          "lat": 32.2436,
+          "lon": 76.3215,
+          "ref_id": "r4"
+        }
+      ],
+      "expected": {
+        "support": 0.625,
+        "deny": 0.0,
+        "confidence": 0.625,
+        "bucket": "Medium",
+        "confirm_count": 1,
+        "deny_count": 0,
+        "newest_age_hours": 4.0
+      }
+    },
+    {
+      "name": "deny_reduces_confidence_and_floors_at_zero",
+      "now": "2026-12-22T12:00:00Z",
+      "report": {
+        "id": "r5",
+        "type": "REPORT",
+        "category": "SHELTER_CAMP",
+        "author_id": "u1",
+        "observed_at": "2026-12-22T00:00:00Z",
+        "lat": 32.2432,
+        "lon": 76.3213,
+        "ref_id": null
+      },
+      "candidates": [
+        {
+          "id": "d1",
+          "type": "DENY",
+          "category": "SHELTER_CAMP",
+          "author_id": "u2",
+          "observed_at": "2026-12-22T12:00:00Z",
+          "lat": 32.2433,
+          "lon": 76.3214,
+          "ref_id": "r5"
+        }
+      ],
+      "expected": {
+        "support": 0.25,
+        "deny": 1.0,
+        "confidence": 0.0,
+        "bucket": "Low",
+        "confirm_count": 0,
+        "deny_count": 1,
+        "newest_age_hours": 0.0
+      }
+    },
+    {
+      "name": "partial_deny_penalty_on_snow_ice",
+      "now": "2026-12-22T18:00:00Z",
+      "report": {
+        "id": "r6",
+        "type": "REPORT",
+        "category": "SNOW_ICE",
+        "author_id": "u1",
+        "observed_at": "2026-12-22T18:00:00Z",
+        "lat": 32.2432,
+        "lon": 76.3213,
+        "ref_id": null
+      },
+      "candidates": [
+        {
+          "id": "d2",
+          "type": "DENY",
+          "category": "SNOW_ICE",
+          "author_id": "u3",
+          "observed_at": "2026-12-22T00:00:00Z",
+          "lat": 32.2432,
+          "lon": 76.3213,
+          "ref_id": "r6"
+        }
+      ],
+      "expected": {
+        "support": 1.0,
+        "deny": 0.5,
+        "confidence": 0.7,
+        "bucket": "High",
+        "confirm_count": 0,
+        "deny_count": 1,
+        "newest_age_hours": 0.0
+      }
+    },
+    {
+      "name": "ignores_same_author_far_away_and_wrong_category",
+      "now": "2026-12-22T12:00:00Z",
+      "report": {
+        "id": "r7",
+        "type": "REPORT",
+        "category": "WATER_SOURCE",
+        "author_id": "u1",
+        "observed_at": "2026-12-19T12:00:00Z",
+        "lat": 32.2432,
+        "lon": 76.3213,
+        "ref_id": null
+      },
+      "candidates": [
+        {
+          "id": "c_same_author",
+          "type": "CONFIRM",
+          "category": "WATER_SOURCE",
+          "author_id": "u1",
+          "observed_at": "2026-12-22T12:00:00Z",
+          "lat": 32.2432,
+          "lon": 76.3213,
+          "ref_id": "r7"
+        },
+        {
+          "id": "c_too_far",
+          "type": "CONFIRM",
+          "category": "WATER_SOURCE",
+          "author_id": "u2",
+          "observed_at": "2026-12-22T12:00:00Z",
+          "lat": 32.2455,
+          "lon": 76.3213,
+          "ref_id": "r7"
+        },
+        {
+          "id": "c_wrong_cat",
+          "type": "CONFIRM",
+          "category": "BRIDGE",
+          "author_id": "u3",
+          "observed_at": "2026-12-22T12:00:00Z",
+          "lat": 32.2432,
+          "lon": 76.3213,
+          "ref_id": "r7"
+        }
+      ],
+      "expected": {
+        "support": 0.5,
+        "deny": 0.0,
+        "confidence": 0.5,
+        "bucket": "Medium",
+        "confirm_count": 0,
+        "deny_count": 0,
+        "newest_age_hours": 72.0
+      }
+    },
+    {
+      "name": "landslide_168h_half_life_and_multiple_confirms",
+      "now": "2026-12-29T12:00:00Z",
+      "report": {
+        "id": "r8",
+        "type": "REPORT",
+        "category": "LANDSLIDE_BLOCKED",
+        "author_id": "u1",
+        "observed_at": "2026-12-22T12:00:00Z",
+        "lat": 32.2432,
+        "lon": 76.3213,
+        "ref_id": null
+      },
+      "candidates": [
+        {
+          "id": "c2",
+          "type": "CONFIRM",
+          "category": "LANDSLIDE_BLOCKED",
+          "author_id": "u2",
+          "observed_at": "2026-12-22T12:00:00Z",
+          "lat": 32.2432,
+          "lon": 76.3213,
+          "ref_id": null
+        },
+        {
+          "id": "d3",
+          "type": "DENY",
+          "category": "LANDSLIDE_BLOCKED",
+          "author_id": "u3",
+          "observed_at": "2026-12-22T12:00:00Z",
+          "lat": 32.2432,
+          "lon": 76.3213,
+          "ref_id": null
+        }
+      ],
+      "expected": {
+        "support": 0.75,
+        "deny": 0.5,
+        "confidence": 0.45,
+        "bucket": "Medium",
+        "confirm_count": 1,
+        "deny_count": 1,
+        "newest_age_hours": 168.0
+      }
+    },
+    {
+      "name": "bridge_720h_half_life_stays_medium_after_30_days",
+      "now": "2027-01-21T12:00:00Z",
+      "report": {
+        "id": "r9",
+        "type": "REPORT",
+        "category": "BRIDGE",
+        "author_id": "u1",
+        "observed_at": "2026-12-22T12:00:00Z",
+        "lat": 32.2432,
+        "lon": 76.3213,
+        "ref_id": null
+      },
+      "candidates": [],
+      "expected": {
+        "support": 0.5,
+        "deny": 0.0,
+        "confidence": 0.5,
+        "bucket": "Medium",
+        "confirm_count": 0,
+        "deny_count": 0,
+        "newest_age_hours": 720.0
+      }
+    }
+  ]
+}
